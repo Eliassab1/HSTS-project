@@ -316,13 +316,16 @@ The original team repository is private, and its history contains configuration 
 
 ### My role
 
-I focused primarily on the **backend and Data Access Object (DAO) layer**, owning the communication between the application server and the MySQL database in our architecture:
+I was the main developer, architect and tester on this project:
 
-- **Database–server connectivity** — maintained the JDBC connection layer (`DatabaseConnection`) powering server-side data operations, keeping all database access strictly on the server rather than the client.
-- **DAO layer implementation** — designed and implemented the JDBC DAO classes handling CRUD operations, table initialization, and relational queries across the system (including users, courses, enrollments, question bank, exams, submissions, student answers, and reporting — e.g. `UserDAO`, `CourseDAO`, `EnrollmentDAO`, `QUESTIONSDAO`, `TestsDAO`, `test_questionsDAO`, `test_submissionsDAO`, `student_answersDAO`, and `ReportsDAO`).
-- **Query safety and data integrity** — structured parameterized `PreparedStatement` queries, relational joins, foreign-key/uniqueness constraints, and server-side lookup checks (such as verifying student course enrollment and exam eligibility).
-- **Password hashing & credential security** — implemented salted `jBCrypt` password hashing (work factor 12) in `UserDAO` for account creation and updates, verified credentials on login via `BCrypt.checkpw` (with backwards-compatible handling for legacy seeded dev rows), and kept `password_hash` excluded from user-listing queries.
-- **Agile sprint collaboration** — worked with the team in iterative sprints, breaking the project into short, time-boxed cycles with planned deliverables, regular check-ins, and end-of-sprint integration so the DAO layer, shared `common/` models, server logic, and client views evolved in sync.
+- **Architecture** — the client-server split, the request/response protocol, and the real-time push channel layered on top of it.
+- **Server** — the asynchronous accept loop, per-connection `ClientHandler` threads, the `ConcurrentHashMap` watcher registry, synchronized socket writes, and per-client failure isolation.
+- **Data layer** — the relational schema, DDL and seed scripts, and the JDBC DAO layer, including version history for exams and questions so edits archive rather than overwrite.
+- **Learning Bot** — Claude API integration and the local offline fallback engine that keeps the feature usable when the API is unavailable.
+- **Access control and validation** — server-side role enforcement for the three user types, re-validation of exam access codes and enrollment windows on every request, input sanitization, and jBCrypt password hashing.
+- **Testing** — the JUnit suite.
+
+The JavaFX scene layouts were designed and built by a teammate.
 
 ---
 
